@@ -49,6 +49,7 @@ export interface PatchFixture {
   id: string;
   name: string;
   kind: FixtureKind;
+  universe: number; // 1, 2 o 3. El canal absoluto es (universo-1)*512 + dmxAddress.
   dmxAddress: number;
   channels: number;
   zone: FixtureZone;
@@ -63,12 +64,12 @@ export interface PatchFixture {
 export function exampleHeadsTemplate(): PatchFixture[] {
   const top = [5, 6, 7, 8].map((n, i) => ({
     id: `ej-${n}`, name: `Cabeza ${n}`, kind: "moving_head" as FixtureKind,
-    dmxAddress: 1 + i * 12, channels: 12, zone: "top" as FixtureZone, order: n,
+    universe: 1, dmxAddress: 1 + i * 12, channels: 12, zone: "top" as FixtureZone, order: n,
     x: 20 + i * 20, y: 15,
   }));
   const bottom = [1, 2, 3, 4].map((n, i) => ({
     id: `ej-${n}`, name: `Cabeza ${n}`, kind: "moving_head" as FixtureKind,
-    dmxAddress: 49 + i * 12, channels: 12, zone: "bottom" as FixtureZone, order: n,
+    universe: 1, dmxAddress: 49 + i * 12, channels: 12, zone: "bottom" as FixtureZone, order: n,
     x: 20 + i * 20, y: 80,
   }));
   return [...top, ...bottom];

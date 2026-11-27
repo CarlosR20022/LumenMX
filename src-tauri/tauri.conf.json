@@ -10,12 +10,14 @@
     "beforeBuildCommand": "npm run build"
   },
   "app": {
+    "macOSPrivateApi": true,
     "windows": [
       {
         "label": "main",
         "title": "LumenMX",
         "width": 1280,
-        "height": 800
+        "height": 800,
+        "acceptFirstMouse": true
       }
     ],
     "security": {

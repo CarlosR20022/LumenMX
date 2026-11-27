@@ -9,9 +9,19 @@ edition = "2021"
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
-tauri = { version = "2", features = [] }
+# macos-private-api = necesario en macOS para acceptFirstMouse (que el
+# primer clic en una ventana inactiva llegue al boton, sin doble clic).
+# Impide publicar en la App Store; LumenMX se distribuye directo (.dmg).
+tauri = { version = "2", features = ["macos-private-api"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+# vendored = compila libusb desde el codigo fuente, sin Homebrew ni
+# libusb del sistema (Homebrew ya no instala en los Mac Intel).
+rusb = { version = "0.9", features = ["vendored"] }
+# SQLite embebido (bundled = compila SQLite desde el codigo fuente,
+# sin Homebrew ni libreria del sistema). Un solo archivo lumenmx.db
+# en la carpeta de datos de la app: librerias, patch y cues.
+rusqlite = { version = "0.32", features = ["bundled"] }
 
 [profile.dev]
 incremental = true
